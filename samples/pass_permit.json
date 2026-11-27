@@ -1,0 +1,42 @@
+{
+  "rights": ["read", "write", "print"],
+  "objects": ["docA"],
+  "compartments": ["editorComp", "viewerComp"],
+  "processes": [
+    {"name": "editor", "compartment": "editorComp"},
+    {"name": "viewer", "compartment": "viewerComp"}
+  ],
+  "open_rules": [
+    {"process": "editor", "object": "docA",
+     "rights": ["read", "write", "print"], "transferable": true}
+  ],
+  "interval_permits": [
+    {"id": "permit-1", "from_compartment": "editorComp",
+     "to_compartment": "viewerComp", "object": "docA",
+     "rights": ["read", "print"], "transferable": false,
+     "first_transaction": "t2", "last_transaction": "t3"}
+  ],
+  "transactions": [
+    {"id": "t1", "operations": [
+      {"op": "open", "process": "editor", "object": "docA",
+       "rights": ["read", "write", "print"], "transferable": true,
+       "handle": "h1"},
+      {"op": "copy", "process": "editor", "handle": "h1",
+       "rights": ["read", "print"], "new_handle": "h1c"}
+    ]},
+    {"id": "t2", "operations": [
+      {"op": "pass", "process": "editor", "handle": "h1c",
+       "to_process": "viewer", "rights": ["read", "print"],
+       "transferable": false, "new_handle": "h2"}
+    ]},
+    {"id": "t3", "operations": [
+      {"op": "revoke", "process": "editor", "provenance": "h1"}
+    ]}
+  ],
+  "precedence": [],
+  "constraints": [
+    {"id": "viewer-no-print", "compartment": "viewerComp", "object": "docA",
+     "rights": ["print"], "mode": "any"}
+  ],
+  "candidate_edges": []
+}

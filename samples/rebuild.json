@@ -1,0 +1,34 @@
+{
+  "rights": ["read", "write"],
+  "objects": ["docA"],
+  "compartments": ["comp1"],
+  "processes": [
+    {"name": "worker", "compartment": "comp1"}
+  ],
+  "open_rules": [
+    {"process": "worker", "object": "docA", "rights": ["read"], "transferable": false}
+  ],
+  "interval_permits": [],
+  "transactions": [
+    {"id": "t1", "operations": [
+      {"op": "open", "process": "worker", "object": "docA",
+       "rights": ["read"], "handle": "h1"}
+    ]},
+    {"id": "t2", "operations": [
+      {"op": "exit", "process": "worker"}
+    ]},
+    {"id": "t3", "operations": [
+      {"op": "rebuild", "process": "worker"}
+    ]},
+    {"id": "t4", "operations": [
+      {"op": "open", "process": "worker", "object": "docA",
+       "rights": ["read"], "handle": "h2"}
+    ]}
+  ],
+  "precedence": [],
+  "constraints": [
+    {"id": "never-rw-in-comp1", "compartment": "comp1", "object": "docA",
+     "rights": ["read", "write"], "mode": "aggregate"}
+  ],
+  "candidate_edges": []
+}

@@ -1,0 +1,43 @@
+{
+  "rights": ["read", "write"],
+  "objects": ["docA", "docB"],
+  "compartments": ["editorComp", "viewerComp"],
+  "processes": [
+    {"name": "editor", "compartment": "editorComp"},
+    {"name": "viewer", "compartment": "viewerComp"}
+  ],
+  "open_rules": [
+    {"process": "viewer", "object": "docA", "rights": ["read"], "transferable": false},
+    {"process": "viewer", "object": "docA", "rights": ["write"], "transferable": false},
+    {"process": "editor", "object": "docB", "rights": ["read"], "transferable": false}
+  ],
+  "interval_permits": [],
+  "transactions": [
+    {"id": "t1", "operations": [
+      {"op": "open", "process": "viewer", "object": "docA",
+       "rights": ["read"], "handle": "h1"}
+    ]},
+    {"id": "t2", "operations": [
+      {"op": "open", "process": "viewer", "object": "docA",
+       "rights": ["write"], "handle": "h2"}
+    ]},
+    {"id": "t3", "operations": [
+      {"op": "revoke", "process": "viewer", "provenance": "h1"}
+    ]},
+    {"id": "t4", "operations": [
+      {"op": "open", "process": "editor", "object": "docB",
+       "rights": ["read"], "handle": "h3"}
+    ]}
+  ],
+  "precedence": [],
+  "constraints": [
+    {"id": "no-rw-in-viewer", "compartment": "viewerComp", "object": "docA",
+     "rights": ["read", "write"], "mode": "aggregate"}
+  ],
+  "candidate_edges": [
+    {"id": "e1", "before": "t3", "after": "t2", "cost": 2},
+    {"id": "e2", "before": "t2", "after": "t1", "cost": 1},
+    {"id": "e3", "before": "t1", "after": "t2", "cost": 0},
+    {"id": "e4", "before": "t2", "after": "t3", "cost": 0}
+  ]
+}
